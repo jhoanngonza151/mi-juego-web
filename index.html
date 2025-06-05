@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego de Meteoritos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay" id="startScreen">
+    <button id="startBtn">Empezar</button>
+    <audio id="bgMusic" src="musica.mp3" loop></audio>
+    <button id="muteBtn" onclick="toggleMute()">Mute</button>
+  </div>
+
+  <div class="gameContainerWrapper">
+    <div class="gameContainer" id="gameContainer">
+      <div id="lives" class="lives">
+        <img src="8.png" alt="Corazón" class="lifeHeart">
+        <img src="8.png" alt="Corazón" class="lifeHeart">
+        <img src="8.png" alt="Corazón" class="lifeHeart">
+      </div>
+      <div id="spaceship" class="spaceship"></div>
+      <div id="earth" class="earth"></div>
+      <div id="timer">02:00</div>
+      <div id="score">Puntaje: 0</div>
+    </div>
+  </div>
+
+  <div id="guide">
+    <img src="1.png" alt="Guía Tom" id="guideImg">
+    <p id="guideText"></p>
+  </div>
+
+  <!-- Pantalla de finalización, oculta al principio -->
+  <div id="completionScreen" class="overlay" style="display: none;">
+    <div class="completionMessage">
+      <h2>Has llegado a la Tierra. <br><br> En este viaje, cada estrella fue un logro, cada meteorito un reto. <br> Como en la vida, sobreviviste al caos, seguiste adelante y encontraste tu camino.</h2>
+      <button id="restartBtn">Reiniciar</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+
